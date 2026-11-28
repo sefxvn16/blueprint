@@ -8,15 +8,14 @@
 5. Trạng thái của mọi màn
 6. File lĩnh vực mặc định
 7. Checklist phát hành
-8. Nguồn
 
 ## 1. Câu hỏi đầu dự án (hỏi gộp một lượt, câu nào cũng có mặc định)
 
 | Câu hỏi | Mặc định | Ảnh hưởng tới |
 |---|---|---|
-| Ai dùng, họ đang gặp vấn đề gì (một câu chuyện cụ thể) | (bắt buộc người dùng nói) | README › Vấn đề |
-| Công sức tối đa sẵn sàng bỏ cho bản đầu (appetite) | 2 tuần | README › Phạm vi, Không làm |
-| Có tài khoản không; đăng nhập bằng gì | có, email + mật khẩu | §3 Xác thực, Người dùng |
+| Ai dùng, họ đang gặp vấn đề gì (một câu chuyện cụ thể) | (bắt buộc người dùng nói) | README › Problem |
+| Công sức tối đa sẵn sàng bỏ cho bản đầu (appetite) | 2 tuần | README › Appetite, No-gos |
+| Có tài khoản không; đăng nhập bằng gì | có, email + mật khẩu | §3 (`auth-*`, `user-*`) |
 | Có những vai trò nào (khách, người dùng, quản trị, …) | khách, người dùng, quản trị | §3 |
 | Lưu dữ liệu cá nhân gì | email, tên | xuất/xóa dữ liệu, mức ASVS |
 | Có thanh toán / gói trả phí không | không | Billing, ghi chú pháp lý |
@@ -28,10 +27,10 @@
 
 | Pha | Tài liệu phải có | Xong khi |
 |---|---|---|
-| discovery | `design/README.md` dạng pitch: **Problem** (một câu chuyện cụ thể) · **Appetite** · **Solution** (phác) · **Rabbit holes** · **No-gos** | đã quyết **làm tiếp hay dừng**; có danh sách ý muốn thử và cách đo thành công. Chưa viết code sản phẩm ở pha này |
+| discovery | `design/README.md` dạng pitch: **Problem** (một câu chuyện cụ thể) · **Appetite** · **Solution** (phác) · **Rabbit holes** · **No-gos**; `features.json`, `ideas.md` | đã quyết **làm tiếp hay dừng**; có danh sách ý muốn thử và cách đo thành công. Chưa viết code sản phẩm ở pha này |
 | alpha | màn hình theo vai trò (§3) trong README; prototype bấm thử được | đã thử giả định rủi ro nhất; người dùng duyệt luồng chính. Code alpha có thể bỏ, không dùng làm code thật |
-| beta | đủ file lĩnh vực, `architecture.md` có Folder map đã duyệt và cây đã được tạo (`common.md` §3b), `features.json` | mọi feature `mandatory` của beta là `pass`; đã tự rà theo §7; có vài người dùng thật (private beta) trước khi mở công khai |
-| live | danh sách cắt và polish (`common.md` §6) | §7 đạt; có theo dõi lỗi và uptime; **đã thử restore backup ít nhất một lần** |
+| beta | đủ file lĩnh vực, `architecture.md` có Folder map đã duyệt và cây đã được tạo (`common.md` §3b) | mọi feature `mandatory` của beta là `pass` hoặc `dropped`; đã tự rà theo §7; có vài người dùng thật (private beta) trước khi mở công khai |
+| live | danh sách cắt và polish (`common.md` §6) | mọi feature là `pass` hoặc `dropped`; §7 đạt; có theo dõi lỗi và uptime; **đã thử restore backup ít nhất một lần** (khi có dữ liệu lưu ở server) |
 
 Mỗi feature được viết theo dạng "As a… I need… So that…", acceptance theo dạng "xong khi…". Chia việc theo **phần của sản phẩm** (ví dụ "Đăng ký", "Danh sách chi tiêu"), không theo tầng code ("front-end", "bugs").
 
@@ -44,7 +43,8 @@ Cột phase: `beta` là phải xong trước khi mời người dùng thử (pri
 | `public-home` | Trang chủ / landing | luôn luôn | beta |
 | `public-404` | Trang không tìm thấy | luôn luôn | beta |
 | `public-500` | Trang "có sự cố", có cách liên hệ | luôn luôn | beta |
-| `public-legal` | Privacy policy, Terms | có thu dữ liệu cá nhân hoặc phát hành qua store | live |
+| `public-403` | Trang "không có quyền", có lối quay lại | có từ hai vai trò trở lên | beta |
+| `public-legal` | Privacy policy, Terms | có thu dữ liệu cá nhân hoặc phát hành qua store | beta |
 | `auth-signup` | Đăng ký (+ xác minh email) | có tài khoản | beta |
 | `auth-login` | Đăng nhập, đăng xuất | có tài khoản | beta |
 | `auth-reset` | Quên / đặt lại mật khẩu | đăng nhập bằng mật khẩu | beta |
@@ -81,7 +81,7 @@ Cột phase: `beta` là phải xong trước khi mời người dùng thử (pri
 
 ## 5. Trạng thái của mọi màn
 
-Mỗi màn có danh sách hoặc dữ liệu phải mô tả và làm đủ: **rỗng** (có hướng dẫn bước tiếp theo, không chỉ "Không có dữ liệu") · **đang tải** · **lỗi** (nói cách khắc phục bằng lời dễ hiểu, không in lỗi API thô) · **thành công** · **quá nhiều** (phân trang/tìm kiếm). Test bằng tài khoản mới tinh, vì tài khoản dev đã có sẵn dữ liệu.
+Mỗi màn có danh sách hoặc dữ liệu phải mô tả và làm đủ: **rỗng** (có hướng dẫn bước tiếp theo, không chỉ "Không có dữ liệu") · **đang tải** · **lỗi** (nói cách khắc phục bằng lời dễ hiểu, không in lỗi API thô) · **thành công** · **quá nhiều** (phân trang/tìm kiếm). Test bằng tài khoản mới tinh (hoặc dữ liệu trống nếu không có tài khoản), vì tài khoản dev đã có sẵn dữ liệu.
 
 ## 6. File lĩnh vực mặc định
 
@@ -90,7 +90,7 @@ Mỗi màn có danh sách hoặc dữ liệu phải mô tả và làm đủ: **r
 | `accounts-roles.md` | vai trò, quyền, đăng ký/đăng nhập, hồ sơ, cài đặt, xóa/xuất | có tài khoản |
 | `features-<area>.md` | một khu vực chức năng chính: user story, màn hình, quy tắc | mỗi khu vực một file (R3: khu vực nhỏ thì gộp) |
 | `admin.md` | quản lý người dùng, nội dung, cấu hình, nhật ký | có quản trị |
-| `shared-pages.md` | trang chung, 404/500, trạng thái, thông báo, pháp lý | luôn luôn |
+| `shared-pages.md` | trang chung, 403/404/500, trạng thái, thông báo, pháp lý | luôn luôn |
 | `ui-style.md` | phong cách, màu, chữ, component dùng chung | luôn luôn |
 
 ## 7. Checklist phát hành
@@ -101,8 +101,5 @@ Mỗi màn có danh sách hoặc dữ liệu phải mô tả và làm đủ: **r
 - [ ] Core Web Vitals trong ngưỡng "good" trên trang chính
 - [ ] Có backup và đã thử restore; có theo dõi lỗi
 - [ ] Privacy policy và Terms đã đăng nếu §3 yêu cầu
-- [ ] Mọi màn có đủ trạng thái §5; đã thử bằng tài khoản mới
+- [ ] Mọi màn có đủ trạng thái §5; đã thử bằng tài khoản mới hoặc dữ liệu trống
 - [ ] Rà theo 10 heuristic của NN/g trước khi cho người thật dùng thử
-
-## 8. Nguồn
-GOV.UK Service Manual: *How the discovery / alpha / beta / live phase works*, *Writing user stories*, *Service Standard* · GOV.UK Design System: *Page not found*, *There is a problem with the service* · Shape Up ch.3 *Set Boundaries*, ch.6 *Write the Pitch*, ch.12 *Map the Scopes* · OWASP *Forgot Password Cheat Sheet*, ASVS 5.0 · Apple *5.1.1(v) Offering account deletion* · Google Play *account deletion* (chưa đọc kỹ) · GDPR Art. 17, 20 · Vince Speelman *Nine States of Design* · W3C WCAG 2.2 · NN/g *10 Usability Heuristics* · Google web.dev Core Web Vitals.

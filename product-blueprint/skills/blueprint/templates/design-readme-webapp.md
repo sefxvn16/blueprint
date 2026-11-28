@@ -33,7 +33,7 @@ Problem · Appetite · Solution · Rabbit holes · Keep · No-gos · Roles · Sc
 ## Screens
 | id | Màn / luồng | Vai trò | Bắt buộc | Chi tiết ở |
 |---|---|---|---|---|
-| public-home | Trang chủ | Khách | có | shared-pages.md |
+| public-home | Trang chủ | Khách | có | shared-pages.md (từ beta) |
 
 ## Personal data
 Lưu: <...> · Xuất dữ liệu: <có/không> · Xóa tài khoản: <có> · Mức bảo mật: <ASVS L1/L2>
@@ -49,5 +49,5 @@ Một feature chỉ `pass` khi: đạt acceptance trong features.json · đủ c
 |---|---|---|
 | features.json | danh sách tính năng, tiêu chí xong, trạng thái | trước khi làm hoặc đóng một tính năng |
 | ideas.md | ý tưởng chưa chọn | khi có ý tưởng mới; ở mốc giai đoạn |
-| shared-pages.md | trang chung, lỗi, trạng thái, pháp lý | làm bất kỳ màn nào |
-| ../architecture.md | stack, thư mục, core/module, dữ liệu | trước khi viết code thật |
+
+Thêm một dòng mỗi khi tạo file mới: file lĩnh vực, `../architecture.md`, `evidence/`.

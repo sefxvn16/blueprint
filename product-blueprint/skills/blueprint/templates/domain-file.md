@@ -9,7 +9,7 @@ Trạng thái: Nháp · Cập nhật: YYYY-MM-DD · Liên quan: <file khác>
 <Lĩnh vực này lo việc gì trong sản phẩm, ranh giới với các file khác.>
 
 ## Rules
-<Quy tắc và ý đồ. Số liệu không viết ở đây: ghi đường dẫn data/<domain>.json.>
+<Quy tắc và ý đồ. Số liệu không viết ở đây: ghi khóa trong data/tuning.json.>
 
 ## Catalog
 <Chỉ dùng cho danh mục thực thể (nhân vật, màn chơi, trang…): một bảng tổng, mỗi thực thể một dòng; sau đó mỗi thực thể một mục ###.>

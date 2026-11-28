@@ -2,7 +2,7 @@
 
 > File dành cho người đọc. Skill `blueprint` không tham chiếu file này nên AI không nạp nó khi chạy.
 > Cột "Mức đọc": **đọc** = đã mở và đọc trang hoặc file gốc; **tóm** = chỉ qua kết quả tìm kiếm hoặc bản tóm tắt; **chưa đọc** = mới biết tên.
-> Ngày tra cứu: 2026-11-16.
+> Ngày tra cứu cập nhật: 2026-11-25.
 
 ## 1. Mã nguồn tham khảo (giấy phép)
 
@@ -14,7 +14,7 @@ Giấy phép MIT, "Copyright (c) 2026 Donchitos". product-blueprint **không ch�
 | 7 giai đoạn, bước khai báo file đầu ra | `.claude/docs/workflow-catalog.yaml` | game.md §2 | đọc |
 | Checklist cổng giai đoạn | `.claude/skills/gate-check/references/gate-*.md` | game.md §2 | đọc (dòng checklist) |
 | Màn hình quyết theo điều kiện từ brief | `.claude/skills/prototype/references/one-shot-2-build.md` | game.md §3 | đọc |
-| Mỗi lần làm một tính năng, Keep/Undo | `.../one-shot-5-grow.md` mục 9 | common.md §4 | đọc |
+| Mỗi lần làm một tính năng, Keep/Undo | `.../one-shot-5-grow.md` mục 9 | common.md §6 | đọc |
 | 3 lần đổi hướng thì cân nhắc bỏ | `.claude/skills/prototype/SKILL.md` | game.md §2 | đọc |
 | Cây thư mục, code root theo engine | `.claude/docs/directory-structure.md` | common.md §3b | đọc |
 | Phân loại hệ thống (Core, Persistence…) | `.claude/docs/templates/systems-index.md` | common.md §3 | đọc |
@@ -34,6 +34,21 @@ Giấy phép MIT, "Copyright (c) 2026 Donchitos". product-blueprint **không ch�
 | Chiến lược thống trị; lệch đường cong độ khó giữa các hệ thống | `.claude/skills/review-all-gdds/references/3-design-holism.md:69-138` | game.md §2 | đọc (bản 1.2.0) |
 | Đòn bẩy cân bằng có khoảng an toàn; nguồn và bể chứa tài nguyên | `.claude/docs/templates/difficulty-curve.md:193-199`, `economy-model.md:31-90` | game.md §7 | đọc (bản 1.2.0; số trong nguồn là ví dụ trong template) |
 | Checklist thiết bị điện thoại | `.claude/skills/release-checklist/SKILL.md:178-191`, `launch-checklist/SKILL.md:189` | game.md §8 | đọc (bản 1.2.0) |
+| Checklist phát hành Steam & PC | `.claude/docs/templates/certification-steam.md:1-8`, `release-platform-requirements.md:8-15` | game.md §8 | đọc (bản 1.2.0) |
+| Hợp đồng mạng & bảo mật save/backend | `.claude/rules/network-code.md:10-17`, `.claude/agents/security-engineer.md:72-95` | game.md §5, templates/architecture.md | đọc (bản 1.2.0) |
+| Kiểm định tài sản 3D (thiếu/mồ côi/ngân sách/`NOT ASSESSED`) | `.claude/skills/asset-spec/SKILL.md:58-120`, `asset-audit/SKILL.md:22-56, 95-178` | references/assets-3d.md §4 | đọc (bản 1.2.0) |
+
+### Bổ sung từ `scenario-labs/skills` (giấy phép MIT)
+
+| Ý học được | File trong repo | Dùng ở | Mức đọc |
+|---|---|---|---|
+| Preset xuất `.glb`, apply scale, pivot đáy, round-trip, hậu tố collision | `skills/dcc/blender/scenario-blender-export/SKILL.md:20-128, 169-196` | references/assets-3d.md §1–§4 | đọc |
+| 1 root bone, ≤4 influences, bỏ Blender-only deformers | `skills/dcc/blender/scenario-blender-rigging/SKILL.md:41-54, 120` | references/assets-3d.md §3 | đọc |
+| Hard edge = UV seam, OpenGL normal, padding `res/128`, mật độ texel | `skills/dcc/blender/scenario-blender-uv-baking/SKILL.md:23-39, 64, 111-116` | references/assets-3d.md §3 | đọc |
+| Chuẩn hóa AI GLB qua manifest, `-colonly`, `MODEL_FRONT +Z` | `skills/game-engines/godot/scenario-godot-3d-world/SKILL.md:41-54, 132` | references/assets-3d.md §1, §3 | đọc |
+| Cây thư mục Godot 4, `.pck` case-sensitive, JSON save an toàn, `preload` | `skills/game-engines/godot/scenario-godot-architecture/SKILL.md:45-61, 92-96` | common.md §3b, game.md §5 | đọc |
+| Web COOP/COEP, Android edge-to-edge SDK 36, secrets qua env var | `skills/game-engines/godot/scenario-godot-performance-export/SKILL.md:50-55, 115-134` | game.md §6, §8 | đọc |
+| Quyền tác giả & chống sửa sender id trước `await` | `skills/game-engines/godot/scenario-godot-multiplayer/SKILL.md:27-41` | templates/architecture.md | đọc |
 
 ## 2. Tài liệu chính thức của các hãng và tổ chức
 
@@ -58,6 +73,7 @@ Giấy phép MIT, "Copyright (c) 2026 Donchitos". product-blueprint **không ch�
 | Scrum Guide 2020 | https://scrumguides.org/scrum-guide.html | common.md §6 | đọc (Definition of Done, Product Goal) |
 | Basecamp: Shape Up, chương 3, 6, 7, 12 | https://basecamp.com/shapeup | webapp.md §2, common.md §5 | đọc |
 | NN/g: 10 Usability Heuristics | https://www.nngroup.com/articles/ten-usability-heuristics/ | webapp.md §7 | tóm |
+| NN/g: thử với 5 người dùng | (chưa ghi URL) | common.md §6 | chưa rõ mức đọc |
 | MDN: Page Visibility API | https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API | game.md §6 | đọc |
 | MDN: Autoplay guide | https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay | game.md §6 | đọc |
 | MDN: Storage quotas and eviction criteria | https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria | game.md §6 | đọc |

@@ -9,7 +9,9 @@ Vision · Core loop · Audience and platform · Scope · First minute · Keep ·
 <Một đoạn: game này là gì, người chơi cảm thấy gì, khác các game gần nhất ở điểm nào.>
 
 ## Core loop
-<Người chơi làm gì lặp đi lặp lại: hành động → kết quả → phần thưởng. Phút đầu tiên diễn ra thế nào.>
+Động từ cốt lõi: <một động từ>
+
+<Người chơi làm gì lặp đi lặp lại: hành động → kết quả → phần thưởng.>
 
 ## Audience and platform
 - Người chơi: <ai>
@@ -32,7 +34,7 @@ Vision · Core loop · Audience and platform · Scope · First minute · Keep ·
 ## Screens
 | id | Màn | Bắt buộc | Chi tiết ở |
 |---|---|---|---|
-| shell-title | Title / Main menu | có | shell-ui.md |
+| shell-title | Title / Main menu | có | shell-ui.md (từ vertical slice) |
 
 ## Save
 Lưu ở: <máy / server / cả hai> · Mô hình: <autosave + thủ công, số slot> · Chi tiết: architecture.md › Data storage
@@ -48,5 +50,5 @@ Một feature chỉ `pass` khi: đạt acceptance trong features.json · smoke t
 |---|---|---|
 | features.json | danh sách tính năng, tiêu chí xong, trạng thái | trước khi làm hoặc đóng một tính năng |
 | ideas.md | ý tưởng chưa chọn | khi có ý tưởng mới; ở mốc giai đoạn |
-| shell-ui.md | menu, settings, pause, HUD, tutorial | làm bất kỳ màn nào ngoài gameplay |
-| ../architecture.md | stack, thư mục, core/module, lưu dữ liệu | trước khi viết code thật |
+
+Thêm một dòng mỗi khi tạo file mới: file lĩnh vực, `../architecture.md`, `evidence/`.

@@ -8,7 +8,7 @@ Trong Claude Code:
 /plugin marketplace add sefxvn16/blueprint
 /plugin install product-blueprint@blueprint
 ```
-Bật/tắt bằng `/plugin`. Plugin không có hook hay script và không phụ thuộc plugin nào khác, nên tắt đi không ảnh hưởng gì.
+Bật/tắt bằng `/plugin`. Plugin không có hook và không phụ thuộc plugin nào khác, nên tắt đi không ảnh hưởng gì. Script duy nhất là bộ kiểm file `.glb`, chỉ chạy cho dự án 3D.
 
 ## Dùng
 Gọi `/blueprint`, hoặc nói tự nhiên:
@@ -21,10 +21,11 @@ Gọi `/blueprint`, hoặc nói tự nhiên:
 
 ## Tạo ra gì trong dự án
 ```
-design/README.md      spec: tầm nhìn, phạm vi, Keep, Không làm, danh sách màn, chỉ mục
+design/README.md      spec: tầm nhìn, phạm vi, Keep, Not doing, danh sách màn, chỉ mục
 design/<domain>.md    chi tiết từng lĩnh vực
 design/features.json  tính năng, tiêu chí xong, trạng thái (pass cần bằng chứng)
 design/ideas.md       ý tưởng chờ chọn ở mốc giai đoạn
+design/evidence/      báo cáo check, ảnh chụp, mã băm
 architecture.md       stack, cây thư mục (Folder map), core/module, lưu dữ liệu
 ```
 Cây thư mục được duyệt và tạo sẵn trước dòng code thật đầu tiên. Sau đó, file mới phải nằm trong thư mục có trong Folder map. Plugin không đụng tới `PLAN.md`, CLAUDE.md hay code.

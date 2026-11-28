@@ -31,7 +31,7 @@ In Claude Code:
 /plugin install product-blueprint@blueprint
 ```
 
-Turn it on or off with `/plugin`. There are no hooks, no scripts and no dependency on other plugins, so disabling it never breaks a project. The files it writes are plain Markdown and JSON.
+Turn it on or off with `/plugin`. There are no hooks and no dependency on other plugins, so disabling it never breaks a project. The only script is an optional `.glb` checker that the skill runs for 3D projects. The files it writes are plain Markdown and JSON.
 
 ## Use
 
@@ -50,6 +50,7 @@ design/README.md       spec: vision, scope, Keep, Not doing, screen list, index
 design/<domain>.md     one file per domain (shell UI, gameplay, characters, levels, art & audio…)
 design/features.json   features with acceptance criteria; "pass" needs evidence
 design/ideas.md        ideas waiting for the next phase gate
+design/evidence/       check reports, screenshots, file hashes
 architecture.md        stack, Folder map, core vs modules, data storage
 ```
 
@@ -61,7 +62,8 @@ It never writes code and never touches `PLAN.md`, `CLAUDE.md` or `AGENTS.md`.
 .claude-plugin/marketplace.json
 product-blueprint/.claude-plugin/plugin.json
 product-blueprint/skills/blueprint/SKILL.md
-product-blueprint/skills/blueprint/references/{common,game,webapp}.md
+product-blueprint/skills/blueprint/references/{common,game,webapp,assets-3d}.md
+product-blueprint/skills/blueprint/scripts/check_glb.py
 product-blueprint/skills/blueprint/templates/*
 product-blueprint/SOURCES.md     references, for human readers (the skill never loads it)
 product-blueprint/LICENSE

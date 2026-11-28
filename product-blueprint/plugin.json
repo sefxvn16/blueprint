@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "product-blueprint",
   "version": "0.3.0",
-  "description": "Lập và rà bản thiết kế sản phẩm game hoặc web/app, gồm phạm vi, màn hình, luồng, giai đoạn và cổng kiểm tra.",
+  "description": "Product blueprint for vibe-coded games and web apps: required screens, flows, settings, save, phases and gates, written to design/ before coding.",
   "author": {
     "name": "namdongplus"
   },
