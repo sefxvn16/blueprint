@@ -23,7 +23,7 @@
 | **Web / Three.js / WebGPU** | `.glb` + `meshopt` / WebP texture (giảm dung lượng tải) | Engine phía client bắt buộc gắn `MeshoptDecoder`; **không dùng preset này cho Godot** |
 
 - **Luôn kiểm `extensions_required` của file `.glb`:** nếu file đòi extension (`EXT_meshopt_compression`, `KHR_draco_mesh_compression`...) mà loader không hỗ trợ, engine sẽ từ chối tải. Importer có sẵn của Godot 4 từ chối file đòi `KHR_draco_mesh_compression`.
-- **Tên file theo quy ước engine:** mọi file trong `assets/` theo quy ước tên đã chốt trong `architecture.md` (Godot: `snake_case`, `common.md` S7). Xuất sang `.pck` của Godot phân biệt hoa/thường: sai chữ hoa có thể chạy trên Windows/macOS nhưng **lỗi không tìm thấy file khi build**.
+- **Hoa/thường trong tên file:** xuất sang `.pck` của Godot phân biệt hoa/thường: sai chữ hoa có thể chạy trên Windows/macOS nhưng **lỗi không tìm thấy file khi build**.
 
 ## 3. Hợp đồng Rig, UV/Bake và Collision
 
@@ -56,4 +56,4 @@
    - **Tài sản vượt ngân sách dung lượng/tam giác:** → **LỖI CHẶN (`NON-COMPLIANT`)**.
    - **Tài sản mồ côi (`Orphaned`)** hoặc sai chuẩn đặt tên: cảnh báo (`WARNINGS`), chỉ xóa sau khi người dùng xác nhận.
 4. **Luật chống xanh giả (`NOT ASSESSED`):**
-   - Nếu dự án chưa chốt ngân sách tam giác/texture hoặc chưa có asset thật trong `assets/`, mục kiểm đó ghi `NOT ASSESSED`, không ghi đạt hay "0 lỗi" (thứ tự chấm: `common.md` §4).
+   - Nếu dự án chưa chốt ngân sách tam giác/texture hoặc chưa có asset thật trong `assets/`, mục kiểm đó ghi `NOT ASSESSED`, không ghi đạt hay "0 lỗi" (thứ tự chấm: `common.md` §3).

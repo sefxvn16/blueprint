@@ -1,30 +1,13 @@
 # Architecture: <Tên sản phẩm>
 
-Trạng thái: Nháp · Cập nhật: YYYY-MM-DD · Liên quan: design/README.md
+Cập nhật: YYYY-MM-DD · Liên quan: README.md
 
 ## Mục lục
-Stack and commands · Folder map · Core · Modules · Data flow · Data storage · Backend & Network contract · 3D Asset & Export contract · Decisions
+Stack and commands · Core · Modules · Data flow · Data storage · Backend & Network contract · 3D Asset & Export contract · Decisions
 
 ## Stack and commands
 - Ngôn ngữ / framework: <...>
 - Chạy: `<lệnh>` · Test: `<lệnh>` · Build: `<lệnh>`
-
-## Folder map
-Theo: <tên framework/engine và bố cục chính thức của nó, hoặc "cây mặc định của blueprint"> · Quy ước tên: <theo engine; mặc định kebab-case> · Duyệt: <ngày, người dùng>
-
-```
-<cây thư mục, mỗi thư mục một dòng mục đích>
-design/            thiết kế sản phẩm; evidence/ chứa báo cáo check, ảnh chụp, mã băm
-data/              số liệu chỉnh được (tuning.json)
-assets/            images/ models/ audio/ fonts/ + CREDITS.md
-src/core/          dịch vụ có trạng thái, dùng chung
-src/modules/<id>/  mỗi module một thư mục, mọi file của module nằm trong đó
-src/shared/        component/hàm không giữ trạng thái, ≥2 module dùng
-tests/             unit/ integration/
-prototypes/<name>/ prototype, tách khỏi code thật
-```
-
-Thêm thư mục cấp một hoặc module mới: sửa cây này trước rồi mới tạo; thư mục cấp một mới cần người dùng đồng ý.
 
 ## Core
 Tiêu chí: thứ mà từ hai module trở lên cùng phụ thuộc, hoặc mang trạng thái toàn cục.

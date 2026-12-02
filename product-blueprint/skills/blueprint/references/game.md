@@ -22,11 +22,11 @@
 | Có kết thúc không | có | Results, Credits |
 | Tiến độ có giữ giữa các lần chơi không; lưu ở máy hay server | có, lưu trên máy | Save, Continue/Load, tài khoản |
 | Có tài khoản không; chơi nhiều người ở mức nào (bảng dưới) | không; một người | mức nào cần server thì dùng thêm `webapp.md` §3 |
-| Thể loại có những lựa chọn định hình nào; tính năng nào của thể loại để sau | AI liệt kê 3–5 lựa chọn của thể loại (đánh dấu là giả thuyết), người dùng chọn | README › Scope; mục "để sau" ghi sẵn vào `ideas.md` |
+| Thể loại có những lựa chọn định hình nào; tính năng nào của thể loại để sau | AI liệt kê 3–5 lựa chọn của thể loại (đánh dấu là giả thuyết), người dùng chọn | README › Scope; mục "để sau" ghi sẵn vào `refs/ideas.md` |
 | Điều gì phải giữ nguyên dù sau này đổi gì (cảm giác, nhân vật, luật chơi cốt lõi) | để trống, điền sau khi chơi thử | README › Keep |
 | Có cốt truyện / nhân vật / pet / chiến đấu / nhiều màn chơi không | theo ý tưởng | file lĩnh vực (§7) |
 | Có âm thanh, có lời thoại không | có âm thanh, không thoại | Âm thanh, phụ đề |
-| Ngôn ngữ giao diện | tiếng Việt | Settings › Ngôn ngữ |
+| Ngôn ngữ giao diện | tiếng Việt | Settings › Ngôn ngữ; từ 2 ngôn ngữ thì `common.md` §6 |
 | Tier accessibility | Basic | Settings › Accessibility |
 
 **Mức chơi nhiều người** (CCGS `online-and-devices.md`): cùng một màn hình (không cần mạng) · async (bảng xếp hạng, thử thách hằng ngày, lượt chơi qua nhiều ngày) · session (trận với bạn bè trên máy riêng) · dedicated server (đấu xếp hạng với người lạ) · persistent world (thế giới chung kiểu MMO). Từ mức async trở lên đều cần server. Bản đầu có thể dùng thay thế (bảng điểm trên máy, bot ghi rõ là bot), nhưng bản thay thế không chứng minh được phần online chạy đúng.
@@ -37,11 +37,11 @@ Câu "cảm giác muốn có" và mục Keep chỉ là chữ cho tới khi quy t
 
 | Giai đoạn | Tài liệu phải có | Xong khi (đo được) |
 |---|---|---|
-| concept | `design/README.md` mức one-pager (ý tưởng, core loop, cảm giác, phạm vi, **Not doing**), `features.json`, `ideas.md` | người dùng duyệt README |
+| concept | `design/README.md` mức one-pager (ý tưởng, core loop, cảm giác, phạm vi, **Not doing**), `features.json`, `refs/ideas.md` | người dùng duyệt README |
 | prototype | như trên | core loop chơi được (có thể chỉ dùng hình khối); người dùng chơi và chọn **Tiếp / Đổi hướng / Bỏ**. Đổi hướng 3 lần trên cùng một ý tưởng thì phải hỏi thẳng có nên bỏ không |
-| vertical-slice | các file lĩnh vực ở §7 mà game có (lĩnh vực nhỏ gộp theo R3), `architecture.md` có Folder map đã duyệt và cây đã được tạo (`common.md` §3b), tier accessibility đã chốt | mọi feature `mandatory` có phase từ `vertical-slice` trở về trước là `pass` hoặc `dropped` + 1 màn chơi hoàn chỉnh + save/load chạy được nếu game giữ tiến độ; người mới chơi hiểu cần làm gì trong 2 phút đầu mà không cần ai giải thích |
+| vertical-slice | các file lĩnh vực ở §7 mà game có, `architecture.md` đã duyệt (`common.md` §2), tier accessibility đã chốt | mọi feature `mandatory` có phase từ `vertical-slice` trở về trước là `pass` hoặc `dropped` + 1 màn chơi hoàn chỉnh + save/load chạy được nếu game giữ tiến độ; người mới chơi hiểu cần làm gì trong 2 phút đầu mà không cần ai giải thích |
 | alpha | `architecture.md` đã rà lại | mọi feature có phase từ `alpha` trở về trước là `pass` hoặc `dropped`; mọi màn đã làm đều có trong mục Screens của README (không có màn "chỉ có trong code") |
-| beta | danh sách cắt và polish (`common.md` §6) | chơi được từ đầu đến cuối; ≥3 buổi chơi thử có ghi chép (người mới, giữa game, độ khó); không còn bug Blocker/Critical; không có chỗ nào quá nửa số người chơi bị kẹt mà không biết vì sao; đã rà cân bằng: không còn chiến lược thống trị, và đường cong độ khó đã được đối chiếu lệch giữa các hệ thống (cách rà, nếu có skill `game-feel`: `references/balance.md` §3–§4); ngân sách thời gian mỗi khung đã ghi ở `architecture.md` › Decisions và đã đo trên máy đích |
+| beta | danh sách cắt và polish (`common.md` §5) | chơi được từ đầu đến cuối; ≥3 buổi chơi thử có ghi chép (người mới, giữa game, độ khó); không còn bug Blocker/Critical; không có chỗ nào quá nửa số người chơi bị kẹt mà không biết vì sao; đã rà cân bằng: không còn chiến lược thống trị, và đường cong độ khó đã được đối chiếu lệch giữa các hệ thống (cách rà, nếu có skill `game-feel`: `references/balance.md` §3–§4); ngân sách thời gian mỗi khung đã ghi ở `architecture.md` › Decisions và đã đo trên máy đích |
 | release | | mọi feature là `pass` hoặc `dropped`; checklist §8 đạt |
 
 Prototype được phép thiếu menu và settings. Code prototype có thể bỏ đi; bước sang vertical slice thì viết lại theo `architecture.md`.
@@ -70,7 +70,7 @@ Prototype được phép thiếu menu và settings. Code prototype có thể b�
 | `shell-entry-choice` | Màn chào mừng: giới thiệu ngắn + chọn **chơi khách** hay **đăng nhập / đăng ký** | có tài khoản, kể cả khi cho chơi khách (`phase: alpha`) |
 | `guest-upgrade` | Khách lưu tiến độ bằng cách tạo tài khoản; nút luôn thấy trong game | có chơi khách và có tài khoản (`phase: alpha`) |
 
-**Nhiều người chơi** (mức session trở lên, §1). Các mục dưới đây bắt buộc khi game có phòng/trận; mục đánh dấu `(async)` bắt buộc từ mức async và có `phase: alpha`. Phòng là core loop thì đăng ký và đăng nhập về `vertical-slice` theo luật phụ thuộc ở `common.md` §4.
+**Nhiều người chơi** (mức session trở lên, §1). Các mục dưới đây bắt buộc khi game có phòng/trận; mục đánh dấu `(async)` bắt buộc từ mức async và có `phase: alpha`. Phòng là core loop thì đăng ký và đăng nhập về `vertical-slice` theo luật phụ thuộc ở `common.md` §3.
 
 | id | Màn / luồng | Bắt buộc khi |
 |---|---|---|
@@ -87,7 +87,7 @@ Prototype được phép thiếu menu và settings. Code prototype có thể b�
 
 ## 4. Quy tắc từng màn
 
-- **Lần chạy đầu:** hiện trước main menu và trước cutscene; thứ tự mở lần đầu là lần chạy đầu → màn chào mừng (nếu có tài khoản) → Title. Lần sau dùng giá trị đã lưu. Mục ngôn ngữ ghi tên ngôn ngữ bằng chính ngôn ngữ đó ("Tiếng Việt", "English").
+- **Lần chạy đầu:** hiện trước main menu và trước cutscene; thứ tự mở lần đầu là lần chạy đầu → màn chào mừng (nếu có tài khoản) → Title. Lần sau dùng giá trị đã lưu. Mục ngôn ngữ chọn sẵn theo thứ tự dò ở `common.md` §6; người chơi xác nhận hoặc đổi, và đó tính là người dùng tự chọn.
 - **Title / Main menu:**
   - tên game, **một** hành động chính, tối đa 6 mục, số phiên bản đặt kín đáo;
   - chưa có save: nút chính là New Game, **ẩn hẳn Continue** (không chỉ làm mờ);
@@ -95,7 +95,7 @@ Prototype được phép thiếu menu và settings. Code prototype có thể b�
   - không đặt modal tin tức chắn trước nút Play; mở ra là có mục được chọn sẵn.
 - **Settings:**
   - **một màn duy nhất**, mở được từ main menu và từ pause, nội dung giống nhau ở cả hai nơi;
-  - nhóm Gameplay (độ khó) · Hiển thị (độ phân giải/fullscreen, rung màn hình bật/tắt, giảm chuyển động) · Âm thanh (nhạc, hiệu ứng, môi trường, lời thoại, UI chỉnh riêng) · Điều khiển · Accessibility · Ngôn ngữ; các mục của tier Standard (danh sách ở `common.md` §6; cỡ chữ chỉnh được đến 200%) chỉ bắt buộc khi đã chốt Standard;
+  - nhóm Gameplay (độ khó) · Hiển thị (độ phân giải/fullscreen, rung màn hình bật/tắt, giảm chuyển động) · Âm thanh (nhạc, hiệu ứng, môi trường, lời thoại, UI chỉnh riêng) · Điều khiển · Accessibility · Ngôn ngữ; các mục của tier Standard (danh sách ở `common.md` §5; cỡ chữ chỉnh được đến 200%) chỉ bắt buộc khi đã chốt Standard;
   - thay đổi có hiệu lực ngay và tự lưu, không có nút Lưu riêng.
 - **Pause / menu trong game:** mở được trong lúc chơi ở mọi game; chơi thời gian thực thì dừng đồng hồ game, trận qua mạng thì không dừng trận mà chỉ mở menu. Resume là hành động chính; có Settings, Restart, Quit to Title. Quit to Title có xác nhận và mặc định chọn phương án an toàn. Pause được cả trong cutscene.
 - **HUD:** chỉ hiện thông tin cần cho lúc đang chơi. **Không đặt nút hay thanh trượt cài đặt trên màn chơi**; chỉ có một nút hoặc phím mở Pause. Chữ trên HUD đọc được trên nền sáng nhất của game.
@@ -148,27 +148,29 @@ Prototype được phép thiếu menu và settings. Code prototype có thể b�
 - **Kích thước:** khung game co giãn theo cửa sổ và giữ đúng tỉ lệ; thử ở ít nhất 2 kích thước cửa sổ. Hỗ trợ điện thoại thì cần thêm điều khiển cảm ứng và thử cả xoay ngang lẫn dọc.
 - **Lưu ý riêng cho Godot 4 Web:** mặc định xuất bằng renderer Compatibility và chế độ single-threaded (chạy multi-thread đòi hỏi server trả header COOP `same-origin` + COEP `require-corp` qua HTTPS; project C# không export được Web). Nếu nối mạng trực tuyến trên trang HTTPS, bắt buộc dùng WebSocket bảo mật (`wss://`).
 
-## 7. File lĩnh vực mặc định (áp R2–R5 ở `common.md`)
+## 7. File lĩnh vực mặc định
+
+Sản phẩm không có lĩnh vực nào thì không tạo file đó.
 
 | File | Chứa | Tạo khi |
 |---|---|---|
 | `shell-ui.md` | lần chạy đầu, menu, settings, pause, HUD, tutorial, accessibility, ngôn ngữ | luôn luôn |
-| `gameplay.md` | core loop, điều khiển, quy tắc, camera, độ khó; **bảng đòn bẩy**: mỗi núm chỉnh được một dòng gồm khóa trong file số liệu · khoảng an toàn · dưới và trên ngưỡng thì hỏng vì sao | luôn luôn |
-| `progression-save.md` | cấp độ, mở khóa, tiền tệ, cửa hàng, save/load; **bảng nguồn và bể chứa**: mỗi tài nguyên ghi chỗ sinh ra, chỗ tiêu đi và tỷ lệ đích giữa hai bên | có tiến độ hoặc kinh tế |
+| `gameplay.md` | core loop, điều khiển, quy tắc, camera, độ khó, cân bằng | luôn luôn |
+| `progression-save.md` | cấp độ, mở khóa, tiền tệ, cửa hàng, kinh tế, save/load | có tiến độ hoặc kinh tế |
 | `world-levels.md` | bản đồ, vùng; bảng danh sách màn chơi + mỗi màn một mục | có nhiều màn hoặc bản đồ |
 | `art-audio.md` | phong cách đồ họa, bảng màu, phong cách UI, hoạt ảnh, âm thanh, nhạc | luôn luôn |
 | `combat.md` | chiến đấu, kỹ năng, kẻ địch theo vai trò | có chiến đấu |
 | `characters.md` | nhân vật, pet, NPC, quái: bảng tổng + mỗi thực thể một mục | có từ 3 nhân vật trở lên |
 | `story.md` | cốt truyện, thoại, lore | có cốt truyện |
 
-Hai bảng trên không chép giá trị: giá trị nằm ở file số liệu (`common.md` R6). Cách đặt và cách kiểm, nếu có skill `game-feel`: `references/balance.md` §1 và §5.
+Cách đặt số cân bằng và kinh tế, nếu có skill `game-feel`: `references/balance.md`.
 
 ## 8. Checklist phát hành
 
 - [ ] Chơi được từ đầu đến cuối; save/load đúng ở mọi trạng thái (nếu giữ tiến độ); tutorial đã thử với người mới (nếu có)
 - [ ] Edge case: hết dung lượng lưu, mất mạng (nếu cần mạng), chuyển tab rồi quay lại, đổi kích thước cửa sổ
 - [ ] Game trình duyệt: đã thử trên Chrome, Firefox và Safari (hoặc ghi rõ trình duyệt nào chưa thử); đã thử ở đúng nơi sẽ host (origin thật); âm thanh bật sau cú bấm đầu
-- [ ] Accessibility đạt đủ các mục của tier đã chốt (`common.md` §6)
+- [ ] Accessibility đạt đủ các mục của tier đã chốt (`common.md` §5)
 - [ ] Mọi chữ hiển thị nằm trong file ngôn ngữ, không viết cứng trong code
 - [ ] Không còn giá trị debug/test, phím gian lận, log thừa
 - [ ] Credits đủ; có ghi nguồn cho asset bên thứ ba; privacy policy nếu có thu dữ liệu

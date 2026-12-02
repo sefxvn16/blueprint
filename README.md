@@ -1,6 +1,6 @@
 # Blueprint
 
-**A Claude Code plugin that gives vibe-coded games and web apps a product blueprint before the code: the screens, flows and settings real studios never forget, plus phases, gates and a folder structure.**
+**A Claude Code plugin that gives vibe-coded games and web apps a product blueprint before the code: the screens, flows and settings real studios never forget, plus phases and gates.**
 
 [Tiếng Việt](README.vi.md) · License: [MIT](product-blueprint/LICENSE) · Sources: [SOURCES.md](product-blueprint/SOURCES.md)
 
@@ -19,8 +19,9 @@ Blueprint fixes the *what* and *when done*, not the code. It writes a small desi
   - Web apps: discovery → alpha → beta → live, adapted from the GOV.UK Service Manual.
 
   Every gate has measurable criteria.
-- **Structure.** `architecture.md` splits core services from modules, and its Folder map must be approved before the first line of real code. Files outside the map are flagged.
-- **Scope control.** New ideas go to `ideas.md`, not into the code. A **Keep** list protects what you love, and there is a cut list before release.
+- **Architecture.** `architecture.md` splits core services from modules and is approved before the first line of real code. Folder layout and file sizes are left to the project's own rules.
+- **Language.** With two or more UI languages: a saved user choice wins, then the OS/browser language, then the time zone, then the base language.
+- **Scope control.** New ideas go to `refs/ideas.md`, not into the code. A **Keep** list protects what you love, and there is a cut list before release.
 
 ## Install
 
@@ -49,12 +50,12 @@ Run `/blueprint`, or just talk:
 design/README.md       spec: vision, scope, Keep, Not doing, screen list, index
 design/<domain>.md     one file per domain (shell UI, gameplay, characters, levels, art & audio…)
 design/features.json   features with acceptance criteria; "pass" needs evidence
-design/ideas.md        ideas waiting for the next phase gate
-design/evidence/       check reports, screenshots, file hashes
-architecture.md        stack, Folder map, core vs modules, data storage
+design/architecture.md stack, core vs modules, data storage
+refs/ideas.md          ideas waiting for the next phase gate
+refs/evidence/         check reports, screenshots, file hashes
 ```
 
-It never writes code and never touches `PLAN.md`, `CLAUDE.md` or `AGENTS.md`.
+These are defaults. If the project already has folder rules (for example a `PROJECT_MAP.md`), files go where those rules say. It never writes code and never touches `PLAN.md`, `CLAUDE.md` or `AGENTS.md`.
 
 ## Repository layout
 
@@ -75,7 +76,6 @@ The skill's instructions and the documents it writes are in **Vietnamese**. File
 
 ## Known limits
 
-- The file-size thresholds for design documents (80 / 400 lines, 25 KB) are estimates.
 - Multiplayer has a room checklist (create, join, approve, kick, transfer host, lobby, leave, reconnect, results, leaderboard, reports); matchmaking with strangers and friend lists are not covered yet.
 - The `new` mode has been tested in a real session. `check` was used on a real project (0.2.0 fixes: read render conditions, check that saved settings are applied, run the app, compare with the project's own design docs); `idea` has not been tested yet.
 - A few browser-game rules are common practice rather than official guidance; they are marked as such in `game.md`.

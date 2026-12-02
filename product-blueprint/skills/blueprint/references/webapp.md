@@ -21,16 +21,16 @@
 | Có thanh toán / gói trả phí không | không | Billing, ghi chú pháp lý |
 | Có thông báo (email / trong app) không | email cho tài khoản | Thông báo |
 | Phát hành ở đâu (web / App Store / Google Play) | web | quy tắc xóa tài khoản của store |
-| Ngôn ngữ giao diện | tiếng Việt | i18n |
+| Ngôn ngữ giao diện | tiếng Việt | i18n; từ 2 ngôn ngữ thì `common.md` §6 |
 
 ## 2. Pha và cổng (GOV.UK Service Manual, rút gọn cho người làm một mình)
 
 | Pha | Tài liệu phải có | Xong khi |
 |---|---|---|
-| discovery | `design/README.md` dạng pitch: **Problem** (một câu chuyện cụ thể) · **Appetite** · **Solution** (phác) · **Rabbit holes** · **No-gos**; `features.json`, `ideas.md` | đã quyết **làm tiếp hay dừng**; có danh sách ý muốn thử và cách đo thành công. Chưa viết code sản phẩm ở pha này |
+| discovery | `design/README.md` dạng pitch: **Problem** (một câu chuyện cụ thể) · **Appetite** · **Solution** (phác) · **Rabbit holes** · **No-gos**; `features.json`, `refs/ideas.md` | đã quyết **làm tiếp hay dừng**; có danh sách ý muốn thử và cách đo thành công. Chưa viết code sản phẩm ở pha này |
 | alpha | màn hình theo vai trò (§3) trong README; prototype bấm thử được | đã thử giả định rủi ro nhất; người dùng duyệt luồng chính. Code alpha có thể bỏ, không dùng làm code thật |
-| beta | đủ file lĩnh vực, `architecture.md` có Folder map đã duyệt và cây đã được tạo (`common.md` §3b) | mọi feature `mandatory` của beta là `pass` hoặc `dropped`; đã tự rà theo §7; có vài người dùng thật (private beta) trước khi mở công khai |
-| live | danh sách cắt và polish (`common.md` §6) | mọi feature là `pass` hoặc `dropped`; §7 đạt; có theo dõi lỗi và uptime; **đã thử restore backup ít nhất một lần** (khi có dữ liệu lưu ở server) |
+| beta | đủ file lĩnh vực, `architecture.md` đã duyệt (`common.md` §2) | mọi feature `mandatory` của beta là `pass` hoặc `dropped`; đã tự rà theo §7; có vài người dùng thật (private beta) trước khi mở công khai |
+| live | danh sách cắt và polish (`common.md` §5) | mọi feature là `pass` hoặc `dropped`; §7 đạt; có theo dõi lỗi và uptime; **đã thử restore backup ít nhất một lần** (khi có dữ liệu lưu ở server) |
 
 Mỗi feature được viết theo dạng "As a… I need… So that…", acceptance theo dạng "xong khi…". Chia việc theo **phần của sản phẩm** (ví dụ "Đăng ký", "Danh sách chi tiêu"), không theo tầng code ("front-end", "bugs").
 
@@ -88,7 +88,7 @@ Mỗi màn có danh sách hoặc dữ liệu phải mô tả và làm đủ: **r
 | File | Chứa | Tạo khi |
 |---|---|---|
 | `accounts-roles.md` | vai trò, quyền, đăng ký/đăng nhập, hồ sơ, cài đặt, xóa/xuất | có tài khoản |
-| `features-<area>.md` | một khu vực chức năng chính: user story, màn hình, quy tắc | mỗi khu vực một file (R3: khu vực nhỏ thì gộp) |
+| `features-<area>.md` | một khu vực chức năng chính: user story, màn hình, quy tắc | mỗi khu vực chức năng chính |
 | `admin.md` | quản lý người dùng, nội dung, cấu hình, nhật ký | có quản trị |
 | `shared-pages.md` | trang chung, 403/404/500, trạng thái, thông báo, pháp lý | luôn luôn |
 | `ui-style.md` | phong cách, màu, chữ, component dùng chung | luôn luôn |

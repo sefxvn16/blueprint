@@ -1,6 +1,6 @@
 # <Tên game>
 
-Trạng thái: Nháp · Cập nhật: YYYY-MM-DD · Loại: game · Giai đoạn hiện tại: concept
+Cập nhật: YYYY-MM-DD · Loại: game · Giai đoạn hiện tại: concept
 
 ## Mục lục
 Vision · Core loop · Audience and platform · Scope · First minute · Keep · Not doing · Screens · Save · Accessibility · Definition of Done · Index
@@ -49,6 +49,6 @@ Một feature chỉ `pass` khi: đạt acceptance trong features.json · smoke t
 | File | Chứa | Đọc khi |
 |---|---|---|
 | features.json | danh sách tính năng, tiêu chí xong, trạng thái | trước khi làm hoặc đóng một tính năng |
-| ideas.md | ý tưởng chưa chọn | khi có ý tưởng mới; ở mốc giai đoạn |
+| ../refs/ideas.md | ý tưởng chưa chọn | khi có ý tưởng mới; ở mốc giai đoạn |
 
-Thêm một dòng mỗi khi tạo file mới: file lĩnh vực, `../architecture.md`, `evidence/`.
+Thêm một dòng mỗi khi tạo file mới: file lĩnh vực, `architecture.md`, `../refs/evidence/`.
